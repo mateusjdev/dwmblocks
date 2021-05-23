@@ -130,6 +130,7 @@ void setroot()
 {
 	if (!getstatus(statusstr[0], statusstr[1]))//Only set root if text has changed.
 		return;
+	strcat(statusstr[0], " ");
 	XStoreName(dpy, root, statusstr[0]);
 	XFlush(dpy);
 }
