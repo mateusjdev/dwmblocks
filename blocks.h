@@ -1,10 +1,10 @@
 // Modify this file to change what commands output to your statusbar, and recompile using the make command.
 static const Block blocks[] = {
 	/*Icon*/	/*Command*/	/*Update Interval*/	/*Update Signal*/
-	{" ", 		"b-network",	5,			0},
-	{"🔉 ",		"b-volume",	1,			1},
-	{"📅 ", 	"b-date",	45,			0},
-	{"🕐 ", 	"b-time",	10,			0}
+	{" ", 		"b-network",	10,			0},
+	{"🔉 ",		"b-volume",	60,			1},
+	{"📅 ", 	"b-date",	60,			0},
+	{"🕐 ", 	"b-time",	25,			0}
 };
 
 // sets delimeter between status commands. NULL character ('\0') means no delimeter.
