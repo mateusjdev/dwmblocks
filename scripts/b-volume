@@ -1,0 +1,3 @@
+#!/bin/sh
+
+pamixer --get-mute >> /dev/null ; if [ $? -eq 0 ]; then echo "🔇 $(pamixer --get-volume)"; else echo "🔊 $(pamixer --get-volume)" ; fi
