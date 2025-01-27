@@ -1,3 +1,18 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-if [[ $(pamixer --get-mute) == "true" ]]; then echo "🔇 $(pamixer --get-volume)"; else echo "🔊 $(pamixer --get-volume)"; fi
+mute=$(pamixer --get-mute)
+volume=$(pamixer --get-volume)
+
+if [ $(pactl get-default-sink | cut -d "." -f 2) == "usb-Topping_DX3_Pro_-00" ] && [ $volume == 100 ]; then
+    if [ $mute == "true" ]; then
+        echo -n "🔇"
+    else
+        echo -n "🎚"
+    fi
+else
+    if [ $mute == "true" ]; then
+        echo -n "🔇 $volume"
+    else
+        echo -n "🔊 $volume"
+    fi
+fi
