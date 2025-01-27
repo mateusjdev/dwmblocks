@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 
-mute=$(pamixer --get-mute)
-volume=$(pamixer --get-volume)
+volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2}' | sed -e 's/0\.//g' -e 's/\.00/00/g')
+is_muted=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $3}')
 
+# if SINK == DAC
 if [ $(pactl get-default-sink | cut -d "." -f 2) == "usb-Topping_DX3_Pro_-00" ] && [ $volume == 100 ]; then
-    if [ $mute == "true" ]; then
+    if [ $is_muted == "[MUTED]" ]; then
         echo -n "🔇"
     else
         echo -n "🎚"
     fi
 else
-    if [ $mute == "true" ]; then
-        echo -n "🔇 $volume"
+    if [ $is_muted == "[MUTED]" ]; then
+        echo -n "🔇 $volume%"
     else
-        echo -n "🔊 $volume"
+        echo -n "🔊 $volume%"
     fi
 fi
